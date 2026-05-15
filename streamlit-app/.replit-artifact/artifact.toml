@@ -1,0 +1,21 @@
+kind = "web"
+previewPath = "/"
+title = "Inflation Meter"
+version = "1.0.0"
+id = "inflation-meter-main"
+
+[[services]]
+localPort = 8000
+name = "Inflation Meter"
+paths = ["/"]
+
+[services.development]
+run = "streamlit run streamlit-app/app.py --server.port 8000"
+
+[services.production]
+
+[services.production.run]
+args = ["sh", "-c", "streamlit run streamlit-app/app.py --server.port ${PORT:-8000} --server.headless true --server.address 0.0.0.0 --server.enableCORS false"]
+
+[services.production.run.env]
+PORT = "8000"
