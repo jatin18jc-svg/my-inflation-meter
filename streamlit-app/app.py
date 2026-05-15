@@ -11,7 +11,7 @@ from constants import (
     NATIONAL_FOOD_SHARE,
 )
 
-st.set_page_config(page_title="Project Basket", layout="centered")
+st.set_page_config(page_title="Inflation Meter", layout="centered")
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -40,7 +40,7 @@ def biggest_driver(division_spend: dict[str, float], total: float) -> tuple[str,
 
 
 # ── Header ────────────────────────────────────────────────────────────────────
-st.title("Project Basket")
+st.title("Inflation Meter")
 st.write(
     "Find out how inflation is hitting **your** household vs. the national average, "
     "based on how you actually spend."

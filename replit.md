@@ -1,4 +1,4 @@
-# Project Basket
+# Inflation Meter
 
 A personal inflation calculator that shows how India's CPI inflation affects your specific household, based on how you actually spend.
 

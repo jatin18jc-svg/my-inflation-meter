@@ -18,19 +18,19 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "Inflation Calculator"
+args = "Inflation Meter"
 
 [[workflows.workflow]]
-name = "Inflation Calculator"
+name = "Inflation Meter"
 author = "agent"
-
-[workflows.workflow.metadata]
-outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "streamlit run streamlit-app/app.py --server.port 8000"
 waitForPort = 8000
+
+[workflows.workflow.metadata]
+outputType = "webview"
 
 [agent]
 stack = "PNPM_WORKSPACE"
