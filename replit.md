@@ -46,4 +46,4 @@ A personal inflation calculator that shows how India's CPI inflation affects you
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure details (this app is outside the pnpm workspace — it's a standalone Python app in `streamlit-app/`)
+- Deployment artifact registration lives at `artifacts/inflation-meter/.replit-artifact/artifact.toml`. The Python source files stay in `streamlit-app/`. The artifact directory has no Python files — it exists only so Replit's deployment router picks up the service.
