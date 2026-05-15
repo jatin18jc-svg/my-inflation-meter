@@ -80,7 +80,10 @@ with st.form("spending_form"):
                 index=0,
                 key=f"range_{cat['key']}",
             )
-            st.caption(cat["helper"])
+            st.markdown(
+                f'<p style="font-size:0.72rem;color:#888;margin-top:-0.6rem;margin-bottom:0.9rem;line-height:1.4">{cat["helper"]}</p>',
+                unsafe_allow_html=True,
+            )
             midpoint = next(
                 r["midpoint"] for r in cat["ranges"] if r["label"] == selected_label
             )
@@ -93,7 +96,10 @@ with st.form("spending_form"):
                 step=100.0,
                 key=f"exact_{cat['key']}",
             )
-            st.caption(cat["helper"])
+            st.markdown(
+                f'<p style="font-size:0.72rem;color:#888;margin-top:-0.6rem;margin-bottom:0.9rem;line-height:1.4">{cat["helper"]}</p>',
+                unsafe_allow_html=True,
+            )
             raw_spend[cat["key"]] = val
 
     submitted = st.form_submit_button("Calculate my inflation rate", type="primary")
