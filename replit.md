@@ -1,45 +1,49 @@
-# [Project name]
+# Project Basket
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A personal inflation calculator that shows how India's CPI inflation affects your specific household, based on how you actually spend.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `streamlit run streamlit-app/app.py --server.port 8000` — run the app (via the "Inflation Calculator" workflow)
+- To update monthly data: edit `streamlit-app/constants.py` — see the MONTHLY UPDATE GUIDE comment at the top of that file
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Python 3.11, Streamlit, Pandas, Altair
+- Single-page app: `streamlit-app/app.py` + `streamlit-app/constants.py`
+- No database, no auth, no backend
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `streamlit-app/app.py` — all UI and calculation logic
+- `streamlit-app/constants.py` — all CPI data, category mappings, quintile thresholds, and the monthly update guide
+
+## Data sources
+
+- **CPI inflation rates**: MoSPI CPI Press Release (monthly). Current data: April 2026 (Provisional), released 12 May 2026.
+- **CPI division weights**: MoSPI CPI 2024 series launch documentation, 12 February 2026. Derived from HCES 2023-24.
+- **Quintile thresholds**: HCES 2023-24 (NSO), All India combined, scaled to ~4.4-person household (NFHS-5 average).
+- **Methodological note**: CPI weights are from HCES 2023-24; quintile thresholds are approximated from HCES 2023-24. Consistent vintage throughout. Differences vs. 2022-23 are within 8–10%.
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
+- All data is in `constants.py` so non-technical users can update CPI numbers monthly without touching app logic.
+- `st.session_state` stores calculated results so the what-if sensitivity slider reruns without re-submitting the form.
+- Quintile thresholds use household spend (MPCE × 4.4) rather than per-capita, since users enter total household spend.
+- Helper text rendered as inline HTML `<p>` rather than `st.caption()` for finer font-size control.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- No custom CSS except where explicitly requested for specific sizing/spacing.
+- No database, auth, multi-page nav, or PDF upload (planned v2).
+- Helper text always visible (not tooltip-only).
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Streamlit hot-reloads on file save in development, but restart the workflow after dependency changes.
+- The `help=` tooltip param was removed from form widgets; helper text is shown via `st.markdown()` instead.
+- Port 8080 is taken by the API server artifact. Streamlit runs on 8000.
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See the `pnpm-workspace` skill for workspace structure details (this app is outside the pnpm workspace — it's a standalone Python app in `streamlit-app/`)

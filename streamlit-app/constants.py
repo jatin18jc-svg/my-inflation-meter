@@ -6,6 +6,51 @@ Source: MoSPI
 - Division weights: Launch documentation dated 12 February 2026, derived from HCES 2023-24
 
 All values are All India Combined (rural + urban). Sector: Combined.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MONTHLY UPDATE GUIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+When to update: MoSPI releases CPI data on around the 12th–13th of every
+month. The press release covers the previous month's provisional figures.
+
+Where to get the data:
+  https://mospi.gov.in/web/mospi/press-releases/-/reports/view/templateOne/16301
+
+Which table to use:
+  "Statement 3: Inflation Rates (%) based on CPI (General) for All India
+   Combined at Division Level"
+  Use the YoY (%) column for the latest month.
+
+What to change — three things only:
+──────────────────────────────────────────────────────────────
+1. The 12 `yoy_inflation` values inside CPI_DATA below.
+   Map each division label to the correct row in Statement 3.
+
+   COICOP division → Statement 3 row label
+   ─────────────────────────────────────────
+   food_and_beverages          → Food and non-alcoholic beverages
+   paan_tobacco_intoxicants    → Alcoholic beverages, tobacco and narcotics
+   clothing_footwear           → Clothing and footwear
+   housing_utilities           → Housing, water, electricity, gas and other fuels
+   furnishings_household       → Furnishings, household equipment and routine maintenance
+   health                      → Health
+   transport                   → Transport
+   information_communication   → Information and communication
+   recreation_culture          → Recreation, sport and culture
+   education_services          → Education
+   restaurants_accommodation   → Restaurants and accommodation services
+   personal_care_misc          → Personal care and miscellaneous goods and services
+
+2. HEADLINE_CPI_INFLATION (the All India Combined General CPI YoY %)
+   — from the headline figure in the press release.
+
+3. DATA_PERIOD and DATA_SOURCE strings (update month and release date).
+──────────────────────────────────────────────────────────────
+The division weights (CPI_DATA "weight" fields) and QUINTILE_THRESHOLDS
+do NOT change monthly — update them only when MoSPI revises the CPI series
+base year or releases a new HCES round (typically every 5+ years).
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """
 
 CPI_DATA = {
@@ -237,31 +282,35 @@ DATA_PERIOD = "April 2026 (Provisional)"
 DATA_SOURCE = "MoSPI Press Release, 12 May 2026 | CPI 2024 series (Base 2024=100)"
 
 # Approximate household monthly expenditure quintile thresholds (₹/month).
-# Derived from HCES 2022-23 (NSO), All India combined rural + urban,
-# scaled to an indicative 4-person household. Treat as rough orientation —
-# actual quintile membership varies by household size and geography.
+# Derived from HCES 2023-24 (NSO), All India combined rural + urban
+# (rural avg MPCE ₹4,122; urban avg MPCE ₹6,996), weighted ~65%/35%,
+# scaled to an indicative 4.4-person household (NFHS-5 average).
+# Treat as rough orientation — actual quintile membership varies by
+# household size and geography.
+# Note: CPI weights above are from HCES 2023-24; quintile thresholds
+# also use HCES 2023-24. Consistent vintage throughout.
 QUINTILE_THRESHOLDS = [
     {
         "label": "bottom fifth",
-        "max": 10_000,
+        "max": 11_000,
         "ordinal": "bottom 20%",
         "context": "At this spending level, food and basic necessities typically take up 55–65% of the household basket.",
     },
     {
         "label": "lower-middle fifth",
-        "max": 15_000,
+        "max": 16_000,
         "ordinal": "lower-middle 20%",
         "context": "Households here spend the majority on food and housing, with limited discretionary spend.",
     },
     {
         "label": "middle fifth",
-        "max": 20_000,
+        "max": 22_000,
         "ordinal": "middle 20%",
         "context": "A more diversified basket — food share starts to fall as services and transport spending rises.",
     },
     {
         "label": "upper-middle fifth",
-        "max": 33_000,
+        "max": 36_000,
         "ordinal": "upper-middle 20%",
         "context": "Higher shares of housing, transport, and services; food typically under 40% of total spend.",
     },
