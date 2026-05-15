@@ -75,7 +75,7 @@ USER_CATEGORIES = [
     {
         "key": "groceries",
         "label": "Groceries and home cooking",
-        "helper": "Vegetables, dairy, staples, packaged food bought for home",
+        "helper": "Vegetables, dairy, staples, oil, packaged food, tea/coffee, drinks for home. Not restaurant meals (those go below).",
         "maps_to": "food_and_beverages",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -88,7 +88,7 @@ USER_CATEGORIES = [
     {
         "key": "eating_out",
         "label": "Eating out and food delivery",
-        "helper": "Restaurants, cafes, Zomato, Swiggy, hotel stays",
+        "helper": "Restaurants, cafes, food delivery (Zomato, Swiggy), hotel stays, catering. Include alcohol if it's part of a restaurant bill.",
         "maps_to": "restaurants_accommodation",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -101,7 +101,7 @@ USER_CATEGORIES = [
     {
         "key": "alcohol_tobacco",
         "label": "Alcohol, tobacco, paan",
-        "helper": "Leave at ₹0 if not applicable",
+        "helper": "Alcohol or tobacco bought for home consumption. Skip if you don't drink or smoke.",
         "maps_to": "paan_tobacco_intoxicants",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -114,7 +114,7 @@ USER_CATEGORIES = [
     {
         "key": "clothing",
         "label": "Clothing and footwear",
-        "helper": "Apparel, shoes, accessories (monthly average)",
+        "helper": "Clothes, shoes, accessories like belts and bags. Not jewelry — that goes under Personal Care below.",
         "maps_to": "clothing_footwear",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -127,7 +127,7 @@ USER_CATEGORIES = [
     {
         "key": "housing",
         "label": "Housing (rent or EMI + utilities)",
-        "helper": "Rent or home loan EMI, plus electricity, water, gas, cooking fuel",
+        "helper": "Rent or home loan EMI, electricity, water, LPG cooking gas, home repairs and maintenance.",
         "maps_to": "housing_utilities",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -141,7 +141,7 @@ USER_CATEGORIES = [
     {
         "key": "household_items",
         "label": "Furniture, appliances, household items",
-        "helper": "Monthly average across the year (furniture is lumpy, average it out)",
+        "helper": "Furniture, appliances, cookware, cleaning supplies, domestic help wages. Average lumpy purchases across the year.",
         "maps_to": "furnishings_household",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -154,7 +154,7 @@ USER_CATEGORIES = [
     {
         "key": "healthcare",
         "label": "Healthcare and medicines",
-        "helper": "Doctor visits, medicines, diagnostic tests, health insurance premiums",
+        "helper": "Doctor visits, medicines, diagnostic tests, dental care, health insurance premiums.",
         "maps_to": "health",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -167,7 +167,7 @@ USER_CATEGORIES = [
     {
         "key": "transport",
         "label": "Daily commute and transport",
-        "helper": "Fuel, cabs, autos, metro, bus, vehicle maintenance",
+        "helper": "Fuel, cabs, autos, metro, bus, ride-hailing (Uber, Ola), airfare, vehicle maintenance.",
         "maps_to": "transport",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -180,7 +180,7 @@ USER_CATEGORIES = [
     {
         "key": "internet_subscriptions",
         "label": "Internet, mobile, OTT subscriptions",
-        "helper": "Mobile data, broadband, Netflix, Spotify, YouTube Premium, etc.",
+        "helper": "Mobile recharge, broadband, OTT (Netflix, Spotify, Prime), postal services.",
         "maps_to": "information_communication",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -193,7 +193,7 @@ USER_CATEGORIES = [
     {
         "key": "recreation",
         "label": "Entertainment and recreation",
-        "helper": "Movies, concerts, games, gym, hobbies, sports",
+        "helper": "Movies, concerts, gym membership, hobbies, sports, leisure books, pet expenses.",
         "maps_to": "recreation_culture",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -206,7 +206,7 @@ USER_CATEGORIES = [
     {
         "key": "education",
         "label": "Education and books",
-        "helper": "Tuition fees, courses, books, learning subscriptions (school fees for kids if applicable)",
+        "helper": "School, college or coaching fees, online courses, textbooks, learning subscriptions.",
         "maps_to": "education_services",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
@@ -219,7 +219,7 @@ USER_CATEGORIES = [
     {
         "key": "personal_care",
         "label": "Personal care, grooming, jewelry",
-        "helper": "Salon, cosmetics, jewelry, personal grooming products. Average jewelry across the year.",
+        "helper": "Salon, cosmetics, grooming products, jewelry (gold/silver), bank charges, life and general insurance. Jewelry inflation is high right now, average across the year.",
         "maps_to": "personal_care_misc",
         "ranges": [
             {"label": "₹0 — doesn't apply", "midpoint": 0},
