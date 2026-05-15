@@ -314,8 +314,12 @@ if "results" in st.session_state:
     st.divider()
     st.subheader("Share your result")
 
-    gap_sign = "+" if gap >= 0 else ""
-    gap_word = "higher" if gap > 0.05 else "lower" if gap < -0.05 else "in line with"
+    if gap > 0.05:
+        gap_phrase = f"+{gap:.2f}% higher than"
+    elif gap < -0.05:
+        gap_phrase = f"{gap:.2f}% lower than"
+    else:
+        gap_phrase = "essentially in line with"
 
     top_cats = sorted(
         [(cat["label"], user_spend[cat["key"]]) for cat in USER_CATEGORIES if user_spend[cat["key"]] > 0],
@@ -325,7 +329,7 @@ if "results" in st.session_state:
 
     share_text = (
         f"My personal inflation rate is {personal_inflation:.2f}% — "
-        f"{gap_sign}{gap:.2f}% {gap_word} India's official CPI of {HEADLINE_CPI_INFLATION:.2f}%.\n\n"
+        f"{gap_phrase} India's official CPI of {HEADLINE_CPI_INFLATION:.2f}%.\n\n"
         f"My biggest spending categories: {top_cats_str}.\n\n"
         f"The biggest driver is {driver_div.get('label', '')} "
         f"(inflating at {driver_div.get('yoy_inflation', 0):.2f}% YoY).\n\n"

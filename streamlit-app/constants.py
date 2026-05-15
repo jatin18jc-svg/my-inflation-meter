@@ -255,13 +255,13 @@ QUINTILE_THRESHOLDS = [
     },
     {
         "label": "middle fifth",
-        "max": 25_000,
+        "max": 20_000,
         "ordinal": "middle 20%",
         "context": "A more diversified basket — food share starts to fall as services and transport spending rises.",
     },
     {
         "label": "upper-middle fifth",
-        "max": 50_000,
+        "max": 33_000,
         "ordinal": "upper-middle 20%",
         "context": "Higher shares of housing, transport, and services; food typically under 40% of total spend.",
     },
