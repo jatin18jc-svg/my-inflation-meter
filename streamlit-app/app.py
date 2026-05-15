@@ -9,7 +9,7 @@ from constants import (
     DATA_SOURCE,
 )
 
-st.set_page_config(page_title="Personal Inflation Calculator", layout="centered")
+st.set_page_config(page_title="Project Basket", layout="centered")
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -38,7 +38,7 @@ def biggest_driver(division_spend: dict[str, float], total: float) -> tuple[str,
 
 
 # ── Header ────────────────────────────────────────────────────────────────────
-st.title("Personal Inflation Calculator")
+st.title("Project Basket")
 st.write(
     "Find out how inflation is hitting **your** household vs. the national average, "
     "based on how you actually spend."
@@ -76,9 +76,9 @@ with st.form("spending_form"):
                 label=cat["label"],
                 options=range_labels,
                 index=0,
-                help=cat["helper"],
                 key=f"range_{cat['key']}",
             )
+            st.caption(cat["helper"])
             midpoint = next(
                 r["midpoint"] for r in cat["ranges"] if r["label"] == selected_label
             )
@@ -89,9 +89,9 @@ with st.form("spending_form"):
                 min_value=0.0,
                 value=0.0,
                 step=100.0,
-                help=cat["helper"],
                 key=f"exact_{cat['key']}",
             )
+            st.caption(cat["helper"])
             raw_spend[cat["key"]] = val
 
     submitted = st.form_submit_button("Calculate my inflation rate", type="primary")
