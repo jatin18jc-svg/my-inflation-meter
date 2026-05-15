@@ -235,3 +235,43 @@ USER_CATEGORIES = [
 HEADLINE_CPI_INFLATION = 3.48
 DATA_PERIOD = "April 2026 (Provisional)"
 DATA_SOURCE = "MoSPI Press Release, 12 May 2026 | CPI 2024 series (Base 2024=100)"
+
+# Approximate household monthly expenditure quintile thresholds (₹/month).
+# Derived from HCES 2022-23 (NSO), All India combined rural + urban,
+# scaled to an indicative 4-person household. Treat as rough orientation —
+# actual quintile membership varies by household size and geography.
+QUINTILE_THRESHOLDS = [
+    {
+        "label": "bottom fifth",
+        "max": 10_000,
+        "ordinal": "bottom 20%",
+        "context": "At this spending level, food and basic necessities typically take up 55–65% of the household basket.",
+    },
+    {
+        "label": "lower-middle fifth",
+        "max": 15_000,
+        "ordinal": "lower-middle 20%",
+        "context": "Households here spend the majority on food and housing, with limited discretionary spend.",
+    },
+    {
+        "label": "middle fifth",
+        "max": 25_000,
+        "ordinal": "middle 20%",
+        "context": "A more diversified basket — food share starts to fall as services and transport spending rises.",
+    },
+    {
+        "label": "upper-middle fifth",
+        "max": 50_000,
+        "ordinal": "upper-middle 20%",
+        "context": "Higher shares of housing, transport, and services; food typically under 40% of total spend.",
+    },
+    {
+        "label": "top fifth",
+        "max": float("inf"),
+        "ordinal": "top 20%",
+        "context": "High discretionary and services spend; food share often below 30% of the household basket.",
+    },
+]
+
+# National food + dining combined CPI weight (food_and_beverages + restaurants_accommodation)
+NATIONAL_FOOD_SHARE = CPI_DATA["food_and_beverages"]["weight"] + CPI_DATA["restaurants_accommodation"]["weight"]

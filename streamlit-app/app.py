@@ -7,6 +7,8 @@ from constants import (
     HEADLINE_CPI_INFLATION,
     DATA_PERIOD,
     DATA_SOURCE,
+    QUINTILE_THRESHOLDS,
+    NATIONAL_FOOD_SHARE,
 )
 
 st.set_page_config(page_title="Project Basket", layout="centered")
@@ -133,6 +135,28 @@ if "results" in st.session_state:
     )
     col2.metric("Official headline CPI", f"{HEADLINE_CPI_INFLATION:.2f}%")
     col3.metric("Your total monthly spend", f"₹{total_spend:,.0f}")
+
+    # ── Households like yours ────────────────────────────────────────────────
+    quintile = next(q for q in QUINTILE_THRESHOLDS if total_spend <= q["max"])
+
+    user_food_share = (
+        (division_spend.get("food_and_beverages", 0) + division_spend.get("restaurants_accommodation", 0))
+        / total_spend * 100
+    )
+    food_gap = user_food_share - NATIONAL_FOOD_SHARE
+    if food_gap > 5:
+        food_note = f"your food + dining share ({user_food_share:.0f}%) is notably higher than the national basket ({NATIONAL_FOOD_SHARE:.0f}%)"
+    elif food_gap < -5:
+        food_note = f"your food + dining share ({user_food_share:.0f}%) is notably lower than the national basket ({NATIONAL_FOOD_SHARE:.0f}%)"
+    else:
+        food_note = f"your food + dining share ({user_food_share:.0f}%) is close to the national basket ({NATIONAL_FOOD_SHARE:.0f}%)"
+
+    st.caption(
+        f"📊 **Households like yours** — your ₹{total_spend:,.0f} monthly basket is roughly in the "
+        f"**{quintile['ordinal']}** of Indian households by spending level. "
+        f"{quintile['context']} In your case, {food_note}. "
+        f"*(Based on HCES 2022–23, indicative for a ~4-person household)*"
+    )
 
     # Prose explanation
     driver_key, driver_div = biggest_driver(division_spend, total_spend)
