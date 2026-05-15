@@ -11,7 +11,7 @@ from constants import (
     NATIONAL_FOOD_SHARE,
 )
 
-st.set_page_config(page_title="Inflation Meter", layout="centered")
+st.set_page_config(page_title="Project Basket", layout="centered")
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
